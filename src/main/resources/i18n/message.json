@@ -1,0 +1,12 @@
+{
+  "messageTypes": [
+    {
+      "label": "中文",
+      "language": "zh_CN"
+    },
+    {
+      "label": "English",
+      "language": "en_US"
+    }
+  ]
+}

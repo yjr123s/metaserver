@@ -1,0 +1,118 @@
+logging:
+  level:
+    root: info
+server:
+  compression:
+    enabled: true
+    mime-types: 'application/json,application/xml,text/html,text/xml,text/plain,text/javascript,text/css,application/javascript'
+    min-response-size: 1024
+  servlet:
+    session:
+      timeout: 40m
+  port: 8080
+
+spring:
+  profiles:
+    include: upload
+  jackson:
+    time-zone: GMT+8 #时区设置为北京时间
+  aop:
+    auto: true #启动aop配置
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+  resources:
+    static-locations: classpath:/static/,classpath:/mobileStatic/
+
+  #mysql数据库配置
+#  datasource:
+#    driver-class-name: com.mysql.cj.jdbc.Driver
+#    url: jdbc:mysql://192.168.18.236:3306/variantorm?useUnicode=true&characterEncoding=utf8&autoReconnect=true&allowMultiQueries=true&useSSL=false&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true&nullCatalogMeansCurrent=true
+#    sql-script-encoding: UTF-8
+#    username: root
+#    password: hhr2021mysql
+   #达梦数据库配置
+#  datasource:
+#    driver-class-name: dm.jdbc.driver.DmDriver
+#    url: jdbc:dm://localhost:5236?schema=TEST1023
+#    username: SYSDBA
+#    password: SYSDBA
+    #postgresql数据库配置
+  datasource:
+    driver-class-name: org.postgresql.Driver
+#    url: jdbc:postgresql://172.168.1.30:7868/lowcode_psls
+    url: jdbc:postgresql://39.98.107.23:7868/lowcode_psls
+    username: postgres
+    password: admin!1231qaz
+
+    hikari:
+      #池中维护的最小空闲连接数
+      minimum-idle: 10
+      #池中最大连接数，包括闲置和使用中的连接
+      maximum-pool-size: 50
+      #连接池的用户定义名称
+      pool-name: metaHikariCP
+      #连接允许在池中闲置的最长时间(ms)
+      idle-timeout: 30000
+      #池中连接最长生命周期(ms)
+      max-lifetime: 1800000
+      #等待来自池的连接的最大毫秒数(ms)
+      connection-timeout: 30000
+      #设置连接被占用的超时时间(ms)
+      leak-detection-threshold: 40000
+    tomcat:
+      test-on-borrow: false
+      test-while-idle: true
+      time-between-eviction-runs-millis: 3600000
+
+  redis:
+    host: 127.0.0.1
+#    host: lowcode_redis
+    port: 6379
+    # 连接超时时间（记得添加单位，Duration）
+    timeout: 10000ms
+    # Redis默认情况下有16个分片，这里配置具体使用的分片
+    database: 0
+    lettuce:
+      pool:
+        # 连接池最大连接数（使用负值表示没有限制） 默认 8
+        max-active: 8
+        # 连接池最大阻塞等待时间（使用负值表示没有限制） 默认 -1
+        max-wait: -1ms
+        # 连接池中的最大空闲连接 默认 8
+        max-idle: 8
+        # 连接池中的最小空闲连接 默认 0
+        min-idle: 0
+    password:
+#    password: admin!1231qaz
+
+plugin:
+  mainPackage: cn.granitech
+  runMode: dev
+  pluginPath:
+    - ~\mannerReport
+    - ~\metaTrigger
+    - ~\metaDataCube
+    - ~\metaWorkFlow
+    - ~\metaDataWarehouse
+
+dify:
+  api-url: ${API-URL:20.2.247.184}
+  api-key: ${API-KEY:dataset-5Agq9CFc7eQ07EPaxEVJUIAT}
+
+# 开发环境dify-IP 172.168.1.20
+# 开发环境dify-key dataset-VClo66kYiz6clhzlnRqjTCeB
+
+system:
+  account: 10251
+  secret-key: MfOuftDgo2asRdg0MI0LoHdYbeyKdUwlOn5Sthvz
+  license-code: ef64ddff6dcc4d4ab50623adb897319e
+systemSetting:
+  cloudStorageSetting:
+    openStatus: false
+    endpoint: http://localhost:9090
+    bucket: metaserver
+    accessKey: minioadmin
+    secretKey: minioadmin
+    host:
