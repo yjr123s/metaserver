@@ -125,10 +125,13 @@ public class VehicleDispatchService extends BaseService {
                     if (CollUtil.isNotEmpty(vehicleRefuelRecord)&& vehicleRefuelRecord.get("vehicle_id")!=null) {
                         vehicleRefuelRecord.put("vehicle_dispatch_id",record.getFieldValue(FORM));
                         vehicleRefuelRecord.put("mileage",data.get("mileage"));
-                        ID id1 = super.saveOrUpdateRecord(VEHICLE_REFUEL_RECORD, null, vehicleRefuelRecord);
+                        ID id1=vehicleRefuelRecord.get("vehicle_refuel_recordId")!=null?ID.valueOf(vehicleRefuelRecord.get("vehicle_refuel_recordId").toString()):null;
+                         id1 = super.saveOrUpdateRecord(VEHICLE_REFUEL_RECORD,id1 , vehicleRefuelRecord);
+                        EntityRecord record1 = crudService.queryOneRecord(VEHICLE_RETURN_REFUEL, String.format("refuel_record = '%s' and mdVehicle_dispatch_roll_outId = '%s'", id1, id), null, null);
                         vehicleRefuelRecord.put("refuel_record", id1);
                         vehicleRefuelRecord.put("mdVehicle_dispatch_roll_outId", id);
-                        super.saveOrUpdateRecord(VEHICLE_RETURN_REFUEL, null, vehicleRefuelRecord);
+                        ID id2 = record1 == null ? null : record1.id();
+                        super.saveOrUpdateRecord(VEHICLE_RETURN_REFUEL, id2, vehicleRefuelRecord);
                     }
                 }
             }
@@ -150,10 +153,13 @@ public class VehicleDispatchService extends BaseService {
             for (Map<String, Object> vehicleReturnOther : vehicleReturnOtherList) {
                 if (CollUtil.isNotEmpty(vehicleReturnOther)&& vehicleReturnOther.get("vehicle_id")!=null) {
                     vehicleReturnOther.put("vehicle_dispatch", record.getFieldValue(FORM));
-                    ID id1 = super.saveOrUpdateRecord(VEHICLE_OTHER_RECORD, null, vehicleReturnOther);
+                    ID id1=vehicleReturnOther.get("vehicle_other_recordId")!=null?ID.valueOf(vehicleReturnOther.get("vehicle_other_recordId").toString()):null;
+                    id1 = super.saveOrUpdateRecord(VEHICLE_OTHER_RECORD, id1, vehicleReturnOther);
+                    EntityRecord record1 = crudService.queryOneRecord(VEHICLE_RETURN_ORTHER, String.format("orther_record = '%s' and mdVehicle_dispatch_roll_outId = '%s'", id1, id), null, null);
                     vehicleReturnOther.put("orther_record", id1);
                     vehicleReturnOther.put("mdVehicle_dispatch_roll_outId", id);
-                    super.saveOrUpdateRecord(VEHICLE_RETURN_ORTHER, null, vehicleReturnOther);
+                    ID id2 = record1 == null ? null : record1.id();
+                    super.saveOrUpdateRecord(VEHICLE_RETURN_ORTHER, id2, vehicleReturnOther);
                 }
             }
         }
@@ -3500,6 +3506,26 @@ public class VehicleDispatchService extends BaseService {
      */
     public void confirmFinishDriving(Map<String, Object> data) {
         System.out.println( data);
+    }
+
+    /**
+     * 根据车辆获取卡号和站点
+     * @param vehicleId 车辆id
+     * @return
+     */
+    public List<Map<String, Object>> getVehicleCardAndSite(String vehicleId) {
+        String sql ="select tvsc.vehicle_station_cardid as vehicle_station_cardid,\n" +
+                "       tvsc.c_card_number as card_number,\n" +
+                "       tvs.c_station_name as station_name,\n" +
+                "       tvs.vehicle_stationid as vehicle_stationid,\n" +
+                "       tvs.c_gas_station_brand as gas_station_brand,\n" +
+                "       tvs.c_location as location\n" +
+                "from t_vehicle_station_card tvsc\n" +
+                "-- 将tvs.isdeleted=0移至LEFT JOIN的ON子句中，确保主表记录始终保留\n" +
+                "left join t_vehicle_station tvs on tvs.vehicle_stationid=tvsc.c_station_id and tvs.isdeleted=0\n" +
+                "where tvsc.isdeleted=0  -- 仅保留主表未删除的记录\n" +
+                "and tvsc.c_vehicle='%s'";
+        return crudService.queryListBySql(String.format(sql,vehicleId));
     }
 }
 

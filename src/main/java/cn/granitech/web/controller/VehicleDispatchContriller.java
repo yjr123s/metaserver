@@ -6,7 +6,6 @@ import cn.granitech.business.service.entity.VehicleDispatchService;
 import cn.granitech.util.ResponseHelper;
 import cn.granitech.variantorm.metadata.ID;
 import cn.granitech.variantorm.persistence.EntityRecord;
-import cn.granitech.variantorm.pojo.Pagination;
 import cn.granitech.web.pojo.FormQueryResult;
 import cn.granitech.web.pojo.ResponseBean;
 import org.slf4j.Logger;
@@ -15,11 +14,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 /**
  * @Description:派车申请管理
@@ -285,6 +282,17 @@ public class VehicleDispatchContriller {
     @RequestMapping(value = "/updateInsuranceBlacklist", method = RequestMethod.POST)
     public ResponseBean<Map<String, Object>> updateInsuranceBlacklist(@RequestBody Map<String, Object> params) {
         Map<String, Object> record = vehicleDispatchService.updateInsuranceBlacklist(params);
+        return ResponseHelper.ok(record);
+    }
+
+    /**
+     * 根据车辆获取卡号和站点
+     * @param vehicleId 车辆id
+     * @return
+     */
+    @RequestMapping(value = "/getVehicleCardAndSite", method = RequestMethod.GET)
+    public ResponseBean<List<Map<String, Object>>> getVehicleCardAndSite(String vehicleId) {
+        List<Map<String, Object>> record = vehicleDispatchService.getVehicleCardAndSite(vehicleId);
         return ResponseHelper.ok(record);
     }
 
